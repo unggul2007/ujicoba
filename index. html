@@ -1,33 +1,965 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berbagi Ide Bisnis</title>
-    <link rel="stylesheet" href="style.css">
+    <title>BizShare - Berbagi Ide Bisnis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            background-color: var(--secondary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px 0;
+            min-height: calc(100vh - 180px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+
+        /* Business Ideas Section */
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        .ideas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .idea-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .idea-header {
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .idea-header h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .idea-category {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .idea-body {
+            padding: 20px;
+        }
+
+        .idea-description {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .idea-footer {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .idea-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .idea-date {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            .ideas-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
+    <!-- Header -->
     <header>
-        <nav>
-            <ul>
-                <li><a href="                                
-                <li><a href="#" id="logout-btn" style="display: none;">Logout</a></li>
-            </ul>
-        </nav>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-lightbulb"></i>
+                <h1>Biz<span>Share</span></h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Beranda</a></li>
+                    <li><a href="#" class="nav-link" data-page="ideas">Ide Bisnis</a></li>
+                    <li><a href="#" class="nav-link" data-page="add-idea">Bagikan Ide</a></li>
+                    <div class="auth-buttons" id="authButtons">
+                        <!-- Login/Register buttons will appear here when not logged in -->
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <!-- User info will appear here when logged in -->
+                    </div>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <h1>Berbagi Ide Bisnis</h1>
-        <form id="idea-form">
-            <input type="text" id="idea-title" placeholder="Judul Ide">
-            <textarea id="idea-description" placeholder="Deskripsi Ide"></textarea>
-            <button type="submit">Bagikan Ide</button>
-        </form>
-        <ul id="idea-list"></ul>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h2>Bagikan & Temukan Ide Bisnis Inovatif</h2>
+                <p>Platform untuk berbagi ide bisnis, berkolaborasi dengan pengusaha lain, dan mengembangkan konsep bisnis yang potensial.</p>
+                <button class="btn btn-primary" id="getStartedBtn">Mulai Berbagi</button>
+            </div>
+            
+            <div class="features">
+                <h2 class="section-title">Fitur Utama</h2>
+                <div class="ideas-container">
+                    <div class="idea-card">
+                        <div class="idea-header">
+                            <h3>Berbagi Ide</h3>
+                            <span class="idea-category">Fitur</span>
+                        </div>
+                        <div class="idea-body">
+                            <p class="idea-description">Bagikan ide bisnis Anda dengan komunitas pengusaha. Dapatkan masukan dan saran untuk mengembangkan ide Anda.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="idea-card">
+                        <div class="idea-header">
+                            <h3>Kolaborasi</h3>
+                            <span class="idea-category">Fitur</span>
+                        </div>
+                        <div class="idea-body">
+                            <p class="idea-description">Temukan mitra potensial untuk mengembangkan ide bisnis bersama-sama. Bangun jaringan dengan pengusaha lain.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="idea-card">
+                        <div class="idea-header">
+                            <h3>Inspirasi</h3>
+                            <span class="idea-category">Fitur</span>
+                        </div>
+                        <div class="idea-body">
+                            <p class="idea-description">Temukan inspirasi dari ide bisnis yang sudah dibagikan oleh pengusaha lainnya. Pelajari konsep yang sudah terbukti.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Ideas Page -->
+        <section id="ideas" class="page">
+            <h2 class="section-title">Ide Bisnis Terbaru</h2>
+            <div class="ideas-container" id="ideasList">
+                <!-- Idea cards will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Add Idea Page -->
+        <section id="add-idea" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Bagikan Ide Bisnis Baru</h2>
+                <form id="ideaForm">
+                    <div class="form-group">
+                        <label for="ideaTitle">Judul Ide Bisnis</label>
+                        <input type="text" id="ideaTitle" placeholder="Contoh: Aplikasi Delivery Makanan Vegan" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ideaCategory">Kategori</label>
+                        <select id="ideaCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Teknologi">Teknologi</option>
+                            <option value="Makanan & Minuman">Makanan & Minuman</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Kesehatan">Kesehatan</option>
+                            <option value="Pendidikan">Pendidikan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ideaDescription">Deskripsi Ide Bisnis</label>
+                        <textarea id="ideaDescription" placeholder="Jelaskan ide bisnis Anda secara detail, termasuk target pasar, keunikan, dan potensi pengembangannya..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-share"></i> Bagikan Ide
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Masuk ke Akun Anda</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="email@contoh.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Password Anda" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Masuk
+                    </button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Belum punya akun? <a href="#" id="showRegisterLink">Daftar di sini</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Register Page -->
+        <section id="register" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Buat Akun Baru</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nama Lengkap</label>
+                        <input type="text" id="registerName" placeholder="Nama Anda" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="email@contoh.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Password minimal 6 karakter" required minlength="6">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Daftar
+                    </button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Sudah punya akun? <a href="#" id="showLoginLink">Masuk di sini</a>
+                </p>
+            </div>
+        </section>
     </main>
 
-    <script src="https:                                                              
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-    <script src="https:                                                                    
-    <script src="script.js"></script>
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">BizShare</div>
+            <p>Platform berbagi ide bisnis untuk pengusaha dan calon pengusaha.</p>
+            <div class="footer-links">
+                <a href="#">Tentang Kami</a>
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kontak</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 BizShare. Semua hak dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data awal (default ideas)
+        let businessIdeas = [
+            {
+                id: 1,
+                title: "Aplikasi Penyewaan Alat Outdoor",
+                category: "Teknologi",
+                description: "Platform untuk menyewakan alat camping, hiking, dan outdoor lainnya dengan sistem pemesanan online dan pengantaran ke lokasi.",
+                author: "Andi Wijaya",
+                date: "15 Oktober 2023"
+            },
+            {
+                id: 2,
+                title: "Kafe dengan Konsep Beker Sambil Healing",
+                category: "Makanan & Minuman",
+                description: "Kafe yang menyediakan ruang kerja nyaman dengan pemandangan alam, tanaman hijau, dan area relaksasi untuk mengurangi stres pekerja.",
+                author: "Sari Dewi",
+                date: "12 Oktober 2023"
+            },
+            {
+                id: 3,
+                title: "Brand Fashion dari Bahan Daur Ulang",
+                category: "Fashion",
+                description: "Membuat pakaian dan aksesoris fashion dari bahan daur ulang plastik dan tekstil dengan desain modern dan ramah lingkungan.",
+                author: "Budi Santoso",
+                date: "10 Oktober 2023"
+            }
+        ];
+
+        // User management
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('bizshare_users')) || [
+            {id: 1, name: "Admin", email: "admin@example.com", password: "admin123"}
+        ];
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('bizshare_ideas', JSON.stringify(businessIdeas));
+            localStorage.setItem('bizshare_users', JSON.stringify(users));
+            localStorage.setItem('bizshare_current_user', JSON.stringify(currentUser));
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            const savedIdeas = localStorage.getItem('bizshare_ideas');
+            const savedUsers = localStorage.getItem('bizshare_users');
+            const savedCurrentUser = localStorage.getItem('bizshare_current_user');
+            
+            if (savedIdeas) businessIdeas = JSON.parse(savedIdeas);
+            if (savedUsers) users = JSON.parse(savedUsers);
+            if (savedCurrentUser) currentUser = JSON.parse(savedCurrentUser);
+            
+            updateUI();
+        }
+
+        // DOM elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const authButtons = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const ideasList = document.getElementById('ideasList');
+        const ideaForm = document.getElementById('ideaForm');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const showRegisterLink = document.getElementById('showRegisterLink');
+        const showLoginLink = document.getElementById('showLoginLink');
+
+        // Navigation
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if (page.id === pageId) {
+                    page.classList.add('active');
+                }
+            });
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // If showing ideas page, refresh the list
+            if (pageId === 'ideas') {
+                displayIdeas();
+            }
+        }
+
+        // Display business ideas
+        function displayIdeas() {
+            ideasList.innerHTML = '';
+            
+            if (businessIdeas.length === 0) {
+                ideasList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Belum ada ide bisnis yang dibagikan</h3>
+                        <p>Jadilah yang pertama membagikan ide bisnis Anda!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort ideas by ID (newest first)
+            const sortedIdeas = [...businessIdeas].sort((a, b) => b.id - a.id);
+            
+            sortedIdeas.forEach(idea => {
+                const ideaCard = document.createElement('div');
+                ideaCard.className = 'idea-card';
+                ideaCard.innerHTML = `
+                    <div class="idea-header">
+                        <h3>${idea.title}</h3>
+                        <span class="idea-category">${idea.category}</span>
+                    </div>
+                    <div class="idea-body">
+                        <p class="idea-description">${idea.description}</p>
+                    </div>
+                    <div class="idea-footer">
+                        <div class="idea-author">
+                            <i class="fas fa-user"></i> ${idea.author}
+                        </div>
+                        <div class="idea-date">
+                            <i class="far fa-calendar"></i> ${idea.date}
+                        </div>
+                    </div>
+                `;
+                ideasList.appendChild(ideaCard);
+            });
+        }
+
+        // Update UI based on login status
+        function updateUI() {
+            if (currentUser) {
+                // User is logged in
+                authButtons.innerHTML = '';
+                userInfo.style.display = 'flex';
+                userInfo.innerHTML = `
+                    <div class="user-avatar">${currentUser.name.charAt(0)}</div>
+                    <div>
+                        <div class="user-name">${currentUser.name}</div>
+                        <button class="btn btn-outline btn-small" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Keluar
+                        </button>
+                    </div>
+                `;
+                
+                // Add logout event listener
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+                
+                // Show all navigation links
+                navLinks.forEach(link => link.style.display = 'block');
+            } else {
+                // User is not logged in
+                userInfo.style.display = 'none';
+                authButtons.innerHTML = `
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Masuk
+                    </button>
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus"></i> Daftar
+                    </button>
+                `;
+                
+                // Hide "Bagikan Ide" link for non-logged in users
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === 'add-idea') {
+                        link.style.display = 'none';
+                    } else {
+                        link.style.display = 'block';
+                    }
+                });
+                
+                // Add event listeners to login/register buttons
+                document.getElementById('loginBtn').addEventListener('click', () => showPage('login'));
+                document.getElementById('registerBtn').addEventListener('click', () => showPage('register'));
+            }
+            
+            // Display ideas if on ideas page
+            if (document.getElementById('ideas').classList.contains('active')) {
+                displayIdeas();
+            }
+        }
+
+        // Login function
+        function login(email, password) {
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = {id: user.id, name: user.name, email: user.email};
+                saveData();
+                updateUI();
+                showPage('home');
+                alert(`Selamat datang, ${user.name}!`);
+                return true;
+            } else {
+                alert('Email atau password salah!');
+                return false;
+            }
+        }
+
+        // Register function
+        function register(name, email, password) {
+            // Check if user already exists
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                alert('Email sudah terdaftar!');
+                return false;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: name,
+                email: email,
+                password: password
+            };
+            
+            users.push(newUser);
+            currentUser = {id: newUser.id, name: newUser.name, email: newUser.email};
+            saveData();
+            updateUI();
+            showPage('home');
+            alert(`Pendaftaran berhasil! Selamat datang, ${name}!`);
+            return true;
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            saveData();
+            updateUI();
+            showPage('home');
+            alert('Anda telah keluar.');
+        }
+
+        // Add new idea
+        function addIdea(title, category, description) {
+            const newIdea = {
+                id: businessIdeas.length > 0 ? Math.max(...businessIdeas.map(i => i.id)) + 1 : 1,
+                title: title,
+                category: category,
+                description: description,
+                author: currentUser.name,
+                date: new Date().toLocaleDateString('id-ID', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                })
+            };
+            
+            businessIdeas.push(newIdea);
+            saveData();
+            displayIdeas();
+            showPage('ideas');
+            alert('Ide bisnis berhasil dibagikan!');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data from localStorage
+            loadData();
+            
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    
+                    // Check if user is trying to access "add-idea" without login
+                    if (pageId === 'add-idea' && !currentUser) {
+                        showPage('login');
+                        return;
+                    }
+                    
+                    showPage(pageId);
+                });
+            });
+            
+            // Get Started button
+            getStartedBtn.addEventListener('click', () => {
+                if (currentUser) {
+                    showPage('add-idea');
+                } else {
+                    showPage('register');
+                }
+            });
+            
+            // Idea form submission
+            ideaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (!currentUser) {
+                    alert('Anda harus login untuk membagikan ide!');
+                    showPage('login');
+                    return;
+                }
+                
+                const title = document.getElementById('ideaTitle').value;
+                const category = document.getElementById('ideaCategory').value;
+                const description = document.getElementById('ideaDescription').value;
+                
+                addIdea(title, category, description);
+                ideaForm.reset();
+            });
+            
+            // Login form submission
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (login(email, password)) {
+                    loginForm.reset();
+                }
+            });
+            
+            // Register form submission
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                
+                if (register(name, email, password)) {
+                    registerForm.reset();
+                }
+            });
+            
+            // Switch between login and register forms
+            showRegisterLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('register');
+            });
+            
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('login');
+            });
+            
+            // Display initial ideas
+            displayIdeas();
+        });
+    </script>
 </body>
 </html>
